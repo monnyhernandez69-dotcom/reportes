@@ -1,0 +1,42 @@
+{
+  "name": "frontend",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test"
+  },
+  "private": true,
+  "packageManager": "npm@11.17.0",
+  "dependencies": {
+    "@angular/common": "^22.1.0",
+    "@angular/compiler": "^22.1.0",
+    "@angular/core": "^22.1.0",
+    "@angular/forms": "^22.1.0",
+    "@angular/platform-browser": "^22.1.0",
+    "@angular/router": "^22.1.0",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "chart.js": "^4.6.3",
+    "datatables.net-bs5": "^3.1.6",
+    "datatables.net-buttons-bs5": "^4.1.4",
+    "datatables.net-responsive-bs5": "^4.1.1",
+    "jszip": "^3.10.2",
+    "pdfmake": "^0.3.16",
+    "rxjs": "~7.8.0",
+    "sweetalert2": "^11.26.26",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.1.5",
+    "@angular/cli": "^22.1.5",
+    "@angular/compiler-cli": "^22.1.0",
+    "@types/bootstrap": "^5.2.11",
+    "@types/pdfmake": "^0.3.5",
+    "prettier": "^3.8.1",
+    "puppeteer-core": "^26.0.0",
+    "typescript": "~6.0.2"
+  }
+}

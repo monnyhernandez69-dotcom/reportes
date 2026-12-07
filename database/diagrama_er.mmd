@@ -1,0 +1,145 @@
+erDiagram
+    roles ||--o{ usuarios : "agrupa"
+    roles ||--o{ rol_permiso : "tiene"
+    permisos ||--o{ rol_permiso : "se otorga en"
+
+    edificios ||--o{ areas : "contiene"
+    edificios ||--o{ reportes : "ubica"
+    areas ||--o{ reportes : "ubica"
+    categorias ||--o{ reportes : "clasifica"
+    prioridades ||--o{ reportes : "prioriza"
+    estados ||--o{ reportes : "estado actual"
+
+    usuarios ||--o{ reportes : "registra"
+    reportes ||--o{ asignaciones : "se asigna"
+    usuarios ||--o{ asignaciones : "atiende / asigna"
+    reportes ||--o{ comentarios : "recibe"
+    usuarios ||--o{ comentarios : "escribe"
+    reportes ||--o{ seguimientos : "documenta"
+    usuarios ||--o{ seguimientos : "registra"
+    reportes ||--o{ evidencias : "adjunta"
+    usuarios ||--o{ evidencias : "sube"
+    comentarios |o--o{ evidencias : "acompaña"
+    seguimientos |o--o{ evidencias : "acompaña"
+    reportes ||--o{ historial_estados : "registra cambios"
+    estados ||--o{ historial_estados : "anterior / nuevo"
+    usuarios ||--o{ historial_estados : "realiza"
+
+    roles {
+        int id PK
+        varchar clave UK
+        varchar nombre
+        varchar descripcion
+        enum perfil "reportante|atencion|admin"
+        tinyint es_sistema
+    }
+    permisos {
+        int id PK
+        varchar clave UK
+        varchar nombre
+        varchar modulo
+    }
+    rol_permiso {
+        int rol_id PK, FK
+        int permiso_id PK, FK
+    }
+    usuarios {
+        int id PK
+        int rol_id FK
+        varchar nombre
+        varchar apellidos
+        varchar email UK
+        varchar password_hash
+        enum tipo "alumno|docente|trabajador|personal"
+        varchar matricula
+        tinyint activo
+        datetime ultimo_acceso
+    }
+    edificios {
+        int id PK
+        varchar clave UK
+        varchar nombre
+        tinyint activo
+    }
+    areas {
+        int id PK
+        int edificio_id FK
+        varchar nombre
+        tinyint activo
+    }
+    categorias {
+        int id PK
+        varchar nombre UK
+        tinyint activo
+    }
+    prioridades {
+        int id PK
+        varchar nombre UK
+        tinyint nivel
+        varchar color
+        tinyint activo
+    }
+    estados {
+        int id PK
+        varchar clave UK
+        varchar nombre
+        varchar color
+        tinyint orden
+        tinyint es_final
+        tinyint uso_atencion
+        tinyint activo
+    }
+    reportes {
+        int id PK
+        varchar folio UK
+        int usuario_id FK
+        int edificio_id FK
+        int area_id FK "FK compuesta (area_id, edificio_id)"
+        int categoria_id FK
+        int prioridad_id FK
+        int estado_id FK
+        varchar titulo
+        text descripcion
+        datetime fecha_solucion
+    }
+    asignaciones {
+        int id PK
+        int reporte_id FK
+        int tecnico_id FK
+        int asignado_por FK
+        tinyint activa
+        varchar notas
+    }
+    comentarios {
+        int id PK
+        int reporte_id FK
+        int usuario_id FK
+        text comentario
+    }
+    seguimientos {
+        int id PK
+        int reporte_id FK
+        int usuario_id FK
+        text accion
+        int minutos
+    }
+    evidencias {
+        int id PK
+        int reporte_id FK
+        int usuario_id FK
+        int comentario_id FK
+        int seguimiento_id FK
+        varchar nombre_original
+        varchar archivo
+        varchar mime
+        int tamano
+    }
+    historial_estados {
+        int id PK
+        int reporte_id FK
+        int estado_anterior_id FK
+        int estado_nuevo_id FK
+        int usuario_id FK
+        varchar comentario
+        datetime created_at
+    }

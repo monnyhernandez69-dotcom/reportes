@@ -1,0 +1,91 @@
+# ---------------------------------------------------------------
+# Configuración real, credenciales y secretos
+# ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+*.secret
+secrets.*
+credentials.*
+auth.json
+.htpasswd
+.ftpconfig
+sftp-config.json
+deploy-config.*
+backend/app/Config/Database.local.php
+
+# ---------------------------------------------------------------
+# Dependencias
+# ---------------------------------------------------------------
+node_modules/
+vendor/
+
+# ---------------------------------------------------------------
+# Compilaciones y artefactos generados
+# ---------------------------------------------------------------
+dist/
+coverage/
+.angular/
+frontend/.angular/cache/
+# Compilación de producción de Angular (se genera con: cd frontend; npx ng build)
+backend/public/app/
+backend/build/
+backend/.phpunit.cache/
+.phpunit.result.cache
+
+# ---------------------------------------------------------------
+# writable/ de CodeIgniter: se conserva la estructura y su protección
+# ---------------------------------------------------------------
+backend/writable/cache/*
+backend/writable/debugbar/*
+backend/writable/logs/*
+backend/writable/session/*
+backend/writable/uploads/*
+!backend/writable/cache/index.html
+!backend/writable/debugbar/index.html
+!backend/writable/logs/index.html
+!backend/writable/session/index.html
+!backend/writable/uploads/index.html
+
+# ---------------------------------------------------------------
+# Respaldos, exportaciones y paquetes de despliegue
+# (el único SQL publicado es database/reportes_institucionales.sql)
+# ---------------------------------------------------------------
+*.sql
+!database/reportes_institucionales.sql
+*.sql.gz
+*.dump
+*.bak
+*.bak-*
+*.backup
+*.zip
+*.rar
+*.7z
+*.tar
+*.tgz
+*.tar.gz
+
+# ---------------------------------------------------------------
+# Temporales, registros y configuraciones personales
+# ---------------------------------------------------------------
+*.log
+*.tmp
+*.swp
+*~
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.code-workspace
+.claude/

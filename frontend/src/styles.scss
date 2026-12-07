@@ -1,0 +1,239 @@
+// ------------------------------------------------------------------
+// Tema institucional sobre Bootstrap 5
+// ------------------------------------------------------------------
+$primary: #1f4e8c;
+$secondary: #6c757d;
+$success: #1e8449;
+$info: #2e86c1;
+$warning: #d68910;
+$danger: #c0392b;
+$body-bg: #f3f5f9;
+$border-radius: 0.5rem;
+$border-radius-lg: 0.75rem;
+$font-family-sans-serif: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$link-decoration: none;
+
+@import 'bootstrap/scss/bootstrap';
+
+:root {
+  --app-sidebar: 250px;
+  --app-azul-oscuro: #163a69;
+}
+
+body {
+  min-height: 100vh;
+}
+
+// ---------------- Distribución ----------------
+.app-topbar {
+  background: var(--app-azul-oscuro);
+  height: 56px;
+}
+
+.app-sidebar {
+  width: var(--app-sidebar);
+
+  @include media-breakpoint-up(lg) {
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+    background: #fff;
+    border-right: 1px solid $border-color;
+  }
+
+  .nav-link {
+    color: $gray-700;
+    border-radius: $border-radius;
+    padding: 0.55rem 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 500;
+
+    &:hover {
+      background: rgba($primary, 0.07);
+      color: $primary;
+    }
+
+    &.active {
+      background: $primary;
+      color: #fff;
+    }
+
+    .bi {
+      font-size: 1.1rem;
+    }
+  }
+
+  .menu-titulo {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $gray-500;
+    padding: 0.9rem 0.85rem 0.3rem;
+    font-weight: 600;
+  }
+}
+
+.app-contenido {
+  min-width: 0;
+}
+
+// ---------------- Componentes ----------------
+.card {
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+.card-header {
+  background: #fff;
+  font-weight: 600;
+}
+
+// Rejilla adaptable para tarjetas de indicadores
+.rejilla-datos {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+}
+
+.tarjeta-dato {
+  .icono {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+  }
+}
+
+.form-label {
+  font-weight: 500;
+}
+
+.requerido::after {
+  content: ' *';
+  color: $danger;
+}
+
+.texto-pre {
+  white-space: pre-line;
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+// Línea de tiempo del historial
+.linea-tiempo {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  position: relative;
+
+  li {
+    position: relative;
+    padding: 0 0 1.1rem 1.75rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 14px;
+      bottom: -2px;
+      width: 2px;
+      background: $gray-300;
+    }
+
+    &:last-child::before {
+      display: none;
+    }
+  }
+
+  .punto {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 1px $gray-300;
+  }
+}
+
+// Miniaturas de evidencias
+.evidencia {
+  width: 118px;
+
+  .miniatura {
+    width: 118px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: $border-radius;
+    border: 1px solid $border-color;
+    background: $gray-100;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    color: $gray-500;
+    cursor: pointer;
+  }
+}
+
+// Inicio de sesión
+.login-fondo {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--app-azul-oscuro) 0%, $primary 55%, #2e86c1 100%);
+}
+
+// DataTables
+div.dt-container {
+  .dt-search input {
+    min-width: 220px;
+  }
+
+  .dt-buttons .btn {
+    margin-right: 0.25rem;
+  }
+}
+
+table.dataTable td {
+  vertical-align: middle;
+}
+
+.swal2-popup {
+  font-family: $font-family-sans-serif;
+}
+
+// Indicador de carga
+.barra-carga {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 2000;
+  background: linear-gradient(90deg, transparent, #f5b041, transparent);
+  background-size: 50% 100%;
+  animation: carga 1s linear infinite;
+}
+
+@keyframes carga {
+  from {
+    background-position: -50% 0;
+  }
+  to {
+    background-position: 150% 0;
+  }
+}
+
+@media print {
+  .app-topbar,
+  .app-sidebar,
+  .no-imprimir {
+    display: none !important;
+  }
+}

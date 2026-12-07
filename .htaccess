@@ -1,0 +1,10 @@
+# Seguridad: el proyecto vive dentro de htdocs, pero solo backend/public/
+# debe ser accesible desde el navegador. Se bloquea todo lo demás
+# (.env, código fuente, SQL, writable/, node_modules...).
+# backend/public/.htaccess vuelve a permitir el acceso a su carpeta.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Deny from all
+</IfModule>
