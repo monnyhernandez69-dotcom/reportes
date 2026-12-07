@@ -200,4 +200,18 @@ class App extends BaseConfig
      * @see http://www.w3.org/TR/CSP/
      */
     public bool $CSPEnabled = false;
+
+    /**
+     * Detrás de un proxy (Railway, balanceadores): PROXY_IPS lista las redes
+     * de confianza separadas por coma (por ejemplo "0.0.0.0/0") para leer la IP
+     * real del visitante desde X-Forwarded-For (límite de intentos de login).
+     */
+    public function __construct()
+    {
+        parent::__construct();
+
+        foreach (array_filter(array_map('trim', explode(',', (string) env('PROXY_IPS', '')))) as $red) {
+            $this->proxyIPs[$red] = 'X-Forwarded-For';
+        }
+    }
 }

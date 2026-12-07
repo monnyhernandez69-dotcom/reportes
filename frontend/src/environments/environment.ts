@@ -7,4 +7,6 @@
 export const environment = {
   production: true,
   apiUrl: '../api',
+  // Rutas con # para funcionar en cualquier subcarpeta de Apache sin reescritura
+  rutasHash: true,
 };
