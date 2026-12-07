@@ -26,5 +26,9 @@ done
 chown -R www-data:www-data writable
 
 # 4. Apache en primer plano, en el puerto que asigna Railway.
+#    mod_php requiere mpm_prefork: se descarta cualquier otro MPM habilitado
+#    (evita "AH00534: More than one MPM loaded").
+rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
+apache2ctl -t
 echo "Iniciando Apache en el puerto ${PORT}"
 exec apache2-foreground

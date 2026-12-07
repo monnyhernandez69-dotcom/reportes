@@ -27,7 +27,8 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends libicu-dev \
     && docker-php-ext-install -j"$(nproc)" intl mysqli \
     && rm -rf /var/lib/apt/lists/* \
-    && a2enmod rewrite headers \
+    && (a2dismod -f mpm_event mpm_worker || true) \
+    && a2enmod mpm_prefork rewrite headers \
     && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
 COPY deploy/railway/php.ini "$PHP_INI_DIR/conf.d/zz-reportes.ini"
