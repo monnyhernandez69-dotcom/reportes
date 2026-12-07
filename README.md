@@ -41,7 +41,13 @@ cd ..\frontend;  npm start           # App  -> http://localhost:4200
 Para publicar en Apache sin `ng serve`: `cd frontend; npx ng build`. La compilación se escribe en `backend/public/app/` y queda disponible en
 `http://localhost/PROG_WEB/U4/Proyecto_final/backend/public/app/` (ver [docs/instalacion_y_publicacion.md](docs/instalacion_y_publicacion.md)).
 
-## Cuentas de demostración (solo entorno local)
+## Publicación en Railway
+
+Sistema en línea: **https://talented-rejoicing-production-495567fc.up.railway.app/login**
+
+Railway construye la imagen con el `Dockerfile` de la raíz, que reúne Angular y CodeIgniter con Apache en un solo servicio. El sistema usa el servicio MySQL del proyecto mediante la red privada, y las evidencias se guardan en un volumen persistente. Los detalles están en [docs/instalacion_y_publicacion.md](docs/instalacion_y_publicacion.md#45-publicación-en-railway-configuración-actual).
+
+## Cuentas de demostración
 
 | Perfil | Correo | Contraseña |
 |--------|--------|-----------|
@@ -85,7 +91,9 @@ Proyecto_final/
 ├─ frontend/                Angular (src/app/core, shared, layout, paginas) + e2e/recorrido.mjs
 ├─ database/                SQL para phpMyAdmin y diagrama entidad-relación (.mmd, .svg, .png)
 ├─ docs/                    Documentación técnica, manual de usuario, instalación/publicación, U1–U4, capturas
-└─ scripts/                 reiniciar-base.ps1
+├─ deploy/railway/          Apache, PHP y arranque del contenedor (usados por el Dockerfile)
+├─ Dockerfile · railway.json
+└─ scripts/                 reiniciar-base.ps1, verificar-publicacion.php
 ```
 
 ## Documentación

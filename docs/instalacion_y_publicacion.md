@@ -122,7 +122,38 @@ CORS_ORIGINS = ''             # vacío si Angular se sirve desde el mismo domini
   tar czf evidencias.tgz writable/uploads
   ```
 
-### 4.5 Lista de verificación
+### 4.5 Publicación en Railway (configuración actual)
+
+El servicio de la aplicación se construye con el `Dockerfile` de la raíz, que hace tres cosas:
+
+1. Compila Angular con `npx ng build --configuration railway`. En esta configuración la base es `/`, la API se llama en la ruta relativa `/api` y las rutas no usan `#`.
+2. Instala las dependencias de CodeIgniter con `composer install --no-dev`.
+3. Arma una imagen de PHP 8.4 con Apache ([deploy/railway/apache.conf](../deploy/railway/apache.conf)). En ella, `/api/...` va a CodeIgniter, los archivos reales de Angular se sirven tal cual y cualquier otra ruta (`/login`, `/reportes/15`) devuelve `index.html`. Apache escucha en el puerto que asigna Railway (`PORT`).
+
+Al arrancar, [deploy/railway/iniciar.sh](../deploy/railway/iniciar.sh) ejecuta `php spark db:preparar`:
+
+- Si la base está vacía, ejecuta las migraciones y los seeders; los datos de demostración solo se cargan con `SEMBRAR_DEMO=1`.
+- Si ya está instalada, aplica únicamente las migraciones pendientes y conserva los registros.
+
+La configuración de XAMPP no cambia: `npx ng build` sigue generando `backend/public/app/` con rutas `#` y la API en `../api`.
+
+| Elemento en Railway | Valor |
+|---------------------|-------|
+| Variables del servicio | `database_default_hostname/port/database/username/password` = `${{MySQL.MYSQLHOST}}`, `${{MySQL.MYSQLPORT}}`, … (conexión privada `mysql.railway.internal`), `app_baseURL`, `PROXY_IPS`, `SEMBRAR_DEMO` |
+| Variables fijas en la imagen | `CI_ENVIRONMENT=production`, `cookie_secure=true`, límites de evidencias (ver `Dockerfile`) |
+| Volumen | Montado en `/var/www/backend/writable/uploads`: las evidencias se conservan entre reinicios y despliegues |
+| Healthcheck | `GET /api/salud` comprueba PHP y MySQL (`railway.json`) |
+
+Verificación después de cada despliegue:
+
+```powershell
+php scripts\verificar-publicacion.php https://<dominio>                 # API, MySQL, login, alta y consulta de un reporte con evidencia
+cd frontend; node e2e\verificar-railway.mjs https://<dominio> <folio> <id>   # interfaz en Chrome
+```
+
+> Railway dejará de leer `railway.json` el 2027-01-01. A partir de esa fecha el `Dockerfile` se seguirá detectando de forma automática; para conservar el healthcheck, migre con `railway config migrate --apply` y después `railway config migrate cutover`.
+
+### 4.6 Lista de verificación
 
 - [ ] HTTPS activo y `cookie.secure = true`
 - [ ] `CI_ENVIRONMENT = production`
